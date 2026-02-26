@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import openai from "@/lib/openai";
-import { downloadPNG, saveImage } from "@/lib/storage";
+import { downloadPNG, readImages, saveImage } from "@/lib/storage";
 import type { GenerateRequest, ImageRecord } from "@/lib/types";
 
 export async function POST(req: NextRequest) {
@@ -19,9 +19,21 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    // When iterating, inject the parent's revised prompt as visual context so
+    // DALL-E 3 has continuity to build from (it has no image-to-image capability).
+    let dallePrompt = prompt.trim();
+    if (parentId) {
+      const all = await readImages();
+      const parent = all.find((img) => img.id === parentId);
+      if (parent) {
+        const parentContext = parent.revisedPrompt ?? parent.prompt;
+        dallePrompt = `Starting from this scene: "${parentContext}" — now apply this change: ${prompt.trim()}`;
+      }
+    }
+
     const response = await openai.images.generate({
       model: "dall-e-3",
-      prompt: prompt.trim(),
+      prompt: dallePrompt,
       n: 1,
       size,
       quality,

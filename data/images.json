@@ -1,5 +1,51 @@
 [
   {
+    "id": "719facbf-f6de-49c3-8af4-e769b3eb89bc",
+    "prompt": "add a hat to the pitbull",
+    "revisedPrompt": "Create a detailed close-up of a vibrant brown Pitbull dog. The dog's glossy and healthy fur is in clear view, alongside their expressive and joyful eyes. This Pitbull dons a charming hat, adding a unique twist to its presence. Held firmly between their strong jaws is a well-worn classic black and white soccer ball, signifying their playful nature. The background subtly hints at a football field through softly blurred white lines and patches of vivid green grass. The entire scene merges the dog’s lively spirit with the dynamic elements of football in a playful yet stylish manner.",
+    "filename": "719facbf-f6de-49c3-8af4-e769b3eb89bc.png",
+    "url": "/generated/719facbf-f6de-49c3-8af4-e769b3eb89bc.png",
+    "size": "1024x1024",
+    "quality": "standard",
+    "style": "vivid",
+    "createdAt": "2026-02-26T07:53:10.163Z",
+    "parentId": "414161a5-f088-438e-8154-032fc06ea90c"
+  },
+  {
+    "id": "414161a5-f088-438e-8154-032fc06ea90c",
+    "prompt": "create brown pitbull with a soccer ball",
+    "revisedPrompt": "A detailed close-up of a vibrant brown Pitbull dog, showcasing its glossy and healthy fur and its expressive, joyful eyes. The Pitbull holds a well-worn, classic black and white soccer ball firmly between its strong jaws. The background subtly hints at a football field, with softly blurred white lines and patches of green grass. A playful scene that successfully merges the dog's lively spirit with the dynamic elements of football.",
+    "filename": "414161a5-f088-438e-8154-032fc06ea90c.png",
+    "url": "/generated/414161a5-f088-438e-8154-032fc06ea90c.png",
+    "size": "1024x1024",
+    "quality": "standard",
+    "style": "vivid",
+    "createdAt": "2026-02-26T07:52:30.026Z"
+  },
+  {
+    "id": "3fdf631c-21b8-4942-8ea2-e764afe0e44f",
+    "prompt": "add a red bandanna to the pitbull",
+    "revisedPrompt": "A pitbull dog of strong physique with a glossy coat. It has a distinct red bandanna tied around its neck, adding a touch of personality to its overall look. The bandanna is tied in a loose knot, hanging slightly to one side and compliments its brown eyes and natural fur color.",
+    "filename": "3fdf631c-21b8-4942-8ea2-e764afe0e44f.png",
+    "url": "/generated/3fdf631c-21b8-4942-8ea2-e764afe0e44f.png",
+    "size": "1024x1024",
+    "quality": "standard",
+    "style": "natural",
+    "createdAt": "2026-02-26T07:49:28.326Z",
+    "parentId": "12df671a-3ca2-401d-8cee-32d3ee032b93"
+  },
+  {
+    "id": "12df671a-3ca2-401d-8cee-32d3ee032b93",
+    "prompt": "create a light brown pitbull",
+    "revisedPrompt": "A potent representation of a light brown Pitbull dog. The dog posses a robust muscular physique, brilliantly complemented by its short, smooth coat of a beautiful warm light brown hue. Its eyes glimmering with a blend of determination and affection, its ears perky, and its tail gently curved. The background should be shaded subtly, letting all focus rest on the creature's magnificent stance and charming expression.",
+    "filename": "12df671a-3ca2-401d-8cee-32d3ee032b93.png",
+    "url": "/generated/12df671a-3ca2-401d-8cee-32d3ee032b93.png",
+    "size": "1024x1024",
+    "quality": "standard",
+    "style": "natural",
+    "createdAt": "2026-02-26T07:48:55.225Z"
+  },
+  {
     "id": "7b48ddb6-d763-4f40-82f1-64f393f6903e",
     "prompt": "make the motorcycle orange here",
     "revisedPrompt": "An image of a regular motorcycle, painted in a vibrant shade of orange. The motorcycle is shown from its side with all its features and details clearly visible, showcasing its frame, tires, seat, handlebars, and the chrome exhaust. The background is a soft neutral tone to contrast with the orange motorcycle.",
