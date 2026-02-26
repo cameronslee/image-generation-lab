@@ -16,6 +16,7 @@ interface GalleryGridProps {
 export function GalleryGrid({ initialImages }: GalleryGridProps) {
   const [images, setImages] = useState<ImageRecord[]>(initialImages);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [sourceImage, setSourceImage] = useState<ImageRecord | undefined>();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const { generate, loading, error } = useGenerate();
 
@@ -24,8 +25,20 @@ export function GalleryGrid({ initialImages }: GalleryGridProps) {
     if (record) {
       setImages((prev) => [record, ...prev]);
       setPanelOpen(false);
+      setSourceImage(undefined);
     }
     return record;
+  }
+
+  function handleIterate(record: ImageRecord) {
+    setSourceImage(record);
+    setLightboxIndex(null);
+    setPanelOpen(true);
+  }
+
+  function handlePanelClose() {
+    setPanelOpen(false);
+    setSourceImage(undefined);
   }
 
   const isEmpty = images.length === 0 && !loading;
@@ -81,15 +94,16 @@ export function GalleryGrid({ initialImages }: GalleryGridProps) {
       </main>
 
       {/* FAB */}
-      <GenerateButton onClick={() => setPanelOpen(true)} />
+      <GenerateButton onClick={() => { setSourceImage(undefined); setPanelOpen(true); }} />
 
       {/* Panel */}
       <GeneratePanel
         open={panelOpen}
-        onClose={() => setPanelOpen(false)}
+        onClose={handlePanelClose}
         onGenerate={handleGenerate}
         loading={loading}
         error={error}
+        sourceImage={sourceImage}
       />
 
       {/* Lightbox */}
@@ -99,6 +113,7 @@ export function GalleryGrid({ initialImages }: GalleryGridProps) {
           index={lightboxIndex}
           onClose={() => setLightboxIndex(null)}
           onNavigate={setLightboxIndex}
+          onIterate={handleIterate}
         />
       )}
     </>

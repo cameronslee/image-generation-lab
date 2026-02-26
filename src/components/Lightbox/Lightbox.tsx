@@ -9,9 +9,10 @@ interface LightboxProps {
   index: number;
   onClose: () => void;
   onNavigate: (index: number) => void;
+  onIterate: (record: ImageRecord) => void;
 }
 
-export function Lightbox({ images, index, onClose, onNavigate }: LightboxProps) {
+export function Lightbox({ images, index, onClose, onNavigate, onIterate }: LightboxProps) {
   const record = images[index];
 
   const handleKeyDown = useCallback(
@@ -130,18 +131,31 @@ export function Lightbox({ images, index, onClose, onNavigate }: LightboxProps) 
             {new Date(record.createdAt).toLocaleString()}
           </p>
 
-          {/* Download */}
-          <a
-            href={record.url}
-            download={record.filename}
-            className="inline-flex items-center gap-2 text-sm text-indigo-400 hover:text-indigo-300 transition-colors border border-indigo-500/30 hover:border-indigo-400/50 px-3 py-2 rounded-lg"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
-            </svg>
-            Download PNG
-          </a>
+          <div className="flex flex-col gap-2">
+            {/* Iterate */}
+            <button
+              onClick={(e) => { e.stopPropagation(); onIterate(record); }}
+              className="inline-flex items-center gap-2 text-sm text-violet-400 hover:text-violet-300 transition-colors border border-violet-500/30 hover:border-violet-400/50 px-3 py-2 rounded-lg"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+              </svg>
+              Iterate on this
+            </button>
+
+            {/* Download */}
+            <a
+              href={record.url}
+              download={record.filename}
+              className="inline-flex items-center gap-2 text-sm text-indigo-400 hover:text-indigo-300 transition-colors border border-indigo-500/30 hover:border-indigo-400/50 px-3 py-2 rounded-lg"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              Download PNG
+            </a>
+          </div>
         </div>
       </div>
     </div>

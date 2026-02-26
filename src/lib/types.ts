@@ -8,6 +8,7 @@ export interface ImageRecord {
   quality: ImageQuality;
   style: ImageStyle;
   createdAt: string; // ISO timestamp
+  parentId?: string; // id of the image this was iterated from
 }
 
 export type ImageSize = "1024x1024" | "1792x1024" | "1024x1792";
@@ -19,6 +20,7 @@ export interface GenerateRequest {
   size: ImageSize;
   quality: ImageQuality;
   style: ImageStyle;
+  parentId?: string;
 }
 
 export interface GenerateResponse {

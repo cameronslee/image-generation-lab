@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Spinner } from "@/components/ui/Spinner";
 import type { GenerateRequest, ImageSize, ImageQuality, ImageStyle } from "@/lib/types";
 
@@ -8,6 +8,10 @@ interface GenerateFormProps {
   onSubmit: (req: GenerateRequest) => void;
   loading: boolean;
   error: string | null;
+  initialPrompt?: string;
+  initialSize?: ImageSize;
+  initialQuality?: ImageQuality;
+  initialStyle?: ImageStyle;
 }
 
 const SIZE_OPTIONS: { value: ImageSize; label: string }[] = [
@@ -16,11 +20,18 @@ const SIZE_OPTIONS: { value: ImageSize; label: string }[] = [
   { value: "1024x1792", label: "Portrait (9:16)" },
 ];
 
-export function GenerateForm({ onSubmit, loading, error }: GenerateFormProps) {
-  const [prompt, setPrompt] = useState("");
-  const [size, setSize] = useState<ImageSize>("1024x1024");
-  const [quality, setQuality] = useState<ImageQuality>("standard");
-  const [style, setStyle] = useState<ImageStyle>("vivid");
+export function GenerateForm({ onSubmit, loading, error, initialPrompt = "", initialSize = "1024x1024", initialQuality = "standard", initialStyle = "vivid" }: GenerateFormProps) {
+  const [prompt, setPrompt] = useState(initialPrompt);
+  const [size, setSize] = useState<ImageSize>(initialSize);
+  const [quality, setQuality] = useState<ImageQuality>(initialQuality);
+  const [style, setStyle] = useState<ImageStyle>(initialStyle);
+
+  useEffect(() => {
+    setPrompt(initialPrompt);
+    setSize(initialSize);
+    setQuality(initialQuality);
+    setStyle(initialStyle);
+  }, [initialPrompt, initialSize, initialQuality, initialStyle]);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

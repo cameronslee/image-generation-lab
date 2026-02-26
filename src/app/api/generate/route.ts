@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const { prompt, size = "1024x1024", quality = "standard", style = "vivid" } = body;
+  const { prompt, size = "1024x1024", quality = "standard", style = "vivid", parentId } = body;
 
   if (!prompt?.trim()) {
     return NextResponse.json({ error: "Prompt is required" }, { status: 400 });
@@ -49,6 +49,7 @@ export async function POST(req: NextRequest) {
       quality,
       style,
       createdAt: new Date().toISOString(),
+      ...(parentId ? { parentId } : {}),
     };
 
     await saveImage(record);
