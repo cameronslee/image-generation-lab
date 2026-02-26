@@ -12,6 +12,21 @@ interface LightboxProps {
   onIterate: (record: ImageRecord) => void;
 }
 
+function getLineage(images: ImageRecord[], current: ImageRecord): ImageRecord[] {
+  const byId = new Map(images.map((img) => [img.id, img]));
+  const chain: ImageRecord[] = [];
+  let node: ImageRecord | undefined = current;
+  while (node) {
+    chain.unshift(node);
+    node = node.parentId ? byId.get(node.parentId) : undefined;
+  }
+  return chain;
+}
+
+function getChildren(images: ImageRecord[], current: ImageRecord): ImageRecord[] {
+  return images.filter((img) => img.parentId === current.id);
+}
+
 export function Lightbox({ images, index, onClose, onNavigate, onIterate }: LightboxProps) {
   const record = images[index];
 
@@ -37,6 +52,16 @@ export function Lightbox({ images, index, onClose, onNavigate, onIterate }: Ligh
 
   const isPortrait = record.size === "1024x1792";
   const isLandscape = record.size === "1792x1024";
+
+  const lineage = getLineage(images, record);
+  const children = getChildren(images, record);
+  const hasLineage = lineage.length > 1;
+  const hasChildren = children.length > 0;
+
+  function navigateTo(img: ImageRecord) {
+    const i = images.findIndex((im) => im.id === img.id);
+    if (i !== -1) onNavigate(i);
+  }
 
   return (
     <div
@@ -106,7 +131,7 @@ export function Lightbox({ images, index, onClose, onNavigate, onIterate }: Ligh
         </div>
 
         {/* Info panel */}
-        <div className="flex-1 min-w-0 lg:max-w-xs space-y-4 text-left">
+        <div className="flex-1 min-w-0 lg:max-w-xs space-y-4 text-left overflow-y-auto max-h-[90vh]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400 mb-1">Prompt</p>
             <p className="text-zinc-100 text-sm leading-relaxed">{record.prompt}</p>
@@ -130,6 +155,79 @@ export function Lightbox({ images, index, onClose, onNavigate, onIterate }: Ligh
           <p className="text-xs text-zinc-500">
             {new Date(record.createdAt).toLocaleString()}
           </p>
+
+          {/* Iteration history */}
+          {hasLineage && (
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">
+                History · {lineage.length} steps
+              </p>
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                {lineage.map((img, i) => {
+                  const isCurrent = img.id === record.id;
+                  const isRoot = i === 0;
+                  return (
+                    <div key={img.id} className="flex items-center gap-1.5 flex-shrink-0">
+                      <div className="flex flex-col items-center gap-1">
+                        <button
+                          onClick={() => navigateTo(img)}
+                          className={`relative w-11 h-11 rounded-lg overflow-hidden border-2 transition-all ${
+                            isCurrent
+                              ? "border-violet-500 ring-1 ring-violet-500/40"
+                              : "border-zinc-700 hover:border-zinc-500 opacity-60 hover:opacity-100"
+                          }`}
+                          title={img.prompt}
+                        >
+                          <Image
+                            src={img.url}
+                            alt={img.prompt}
+                            fill
+                            className="object-cover"
+                            sizes="44px"
+                          />
+                        </button>
+                        {isRoot && (
+                          <span className="text-[9px] text-zinc-600 uppercase tracking-wider">root</span>
+                        )}
+                      </div>
+                      {i < lineage.length - 1 && (
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-zinc-700 flex-shrink-0">
+                          <path d="M9 18l6-6-6-6" />
+                        </svg>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Children / variations */}
+          {hasChildren && (
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">
+                Variations · {children.length}
+              </p>
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                {children.map((img) => (
+                  <button
+                    key={img.id}
+                    onClick={() => navigateTo(img)}
+                    className="relative w-11 h-11 flex-shrink-0 rounded-lg overflow-hidden border-2 border-zinc-700 hover:border-indigo-500 opacity-70 hover:opacity-100 transition-all"
+                    title={img.prompt}
+                  >
+                    <Image
+                      src={img.url}
+                      alt={img.prompt}
+                      fill
+                      className="object-cover"
+                      sizes="44px"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="flex flex-col gap-2">
             {/* Iterate */}
